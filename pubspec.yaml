@@ -30,12 +30,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  flutter_native_splash: ^2.4.6
 
 dev_dependencies:
+  flutter_launcher_icons: ^0.14.3
+
   flutter_test:
     sdk: flutter
 
@@ -50,6 +50,34 @@ dev_dependencies:
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/logo.png"
+  min_sdk_android: 16
+  web:
+    generate: true
+    image_path: "assets/logoz.png"
+    windows:
+      generate: true
+      image_path: "assets/logo.png"
+    macos:
+      generate: true
+      image_path: "assets/logo.png"
+
+flutter_native_splash:
+  color: "#0F141C"
+  color_dark: "#070B11"
+  image: assets/logo.png
+  android_gravity: center
+  ios_content_mode: center
+  web: true
+  web_image_mode: contain
+  fullscreen: true
+  android_12:
+    color: "#0F141C"
+    color_dark: "#070B11"
+
 flutter:
 
   # The following line ensures that the Material Icons font is

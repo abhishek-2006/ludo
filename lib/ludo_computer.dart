@@ -142,7 +142,7 @@ class _LudoGameScreenState extends State<LudoGameScreen> with SingleTickerProvid
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(isDark ? 0.4 : 0.1),
+                        color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.1),
                         blurRadius: 25,
                         spreadRadius: 2,
                       )
@@ -183,9 +183,9 @@ class _LudoGameScreenState extends State<LudoGameScreen> with SingleTickerProvid
       margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.04),
+        color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -217,9 +217,9 @@ class _LudoGameScreenState extends State<LudoGameScreen> with SingleTickerProvid
       margin: const EdgeInsets.symmetric(horizontal: 24),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.03),
+        color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white.withOpacity(0.06)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -239,7 +239,7 @@ class _LudoGameScreenState extends State<LudoGameScreen> with SingleTickerProvid
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
-                    BoxShadow(color: theme.colorScheme.primary.withOpacity(0.3), blurRadius: 12),
+                    BoxShadow(color: theme.colorScheme.primary.withValues(alpha: 0.3), blurRadius: 12),
                   ],
                 ),
                 alignment: Alignment.center,
@@ -264,7 +264,7 @@ class _LudoGameScreenState extends State<LudoGameScreen> with SingleTickerProvid
               const SizedBox(height: 2),
               Text(
                 'Rolled a 6 to deploy tokens out of base.',
-                style: TextStyle(color: Colors.white.withOpacity(0.35), fontSize: 10),
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.35), fontSize: 10),
               ),
             ],
           )
@@ -274,9 +274,7 @@ class _LudoGameScreenState extends State<LudoGameScreen> with SingleTickerProvid
   }
 }
 
-// ----------------------------------------------------------------------
 // QUANTUM HIGH-FIDELITY LUDO BOARD CANVAS CANVAS ENGINE
-// ----------------------------------------------------------------------
 class LudoBoardEnginePainter extends CustomPainter {
   final LudoGameState gameState;
   final bool isDarkMode;
@@ -290,7 +288,7 @@ class LudoBoardEnginePainter extends CustomPainter {
     final strokePaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.0
-      ..color = isDarkMode ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.1);
+      ..color = isDarkMode ? Colors.white.withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.1);
 
     final Map<PlayerColor, Color> mainColors = {
       PlayerColor.red: const Color(0xFFFF4757),
@@ -324,10 +322,10 @@ class LudoBoardEnginePainter extends CustomPainter {
         if (row == 13 && col == 7) _colorTrackCell(canvas, rect, paint, mainColors[PlayerColor.blue]!);
 
         // Color explicit Home Run stretch blocks
-        if (col > 0 && col < 6 && row == 7) _colorTrackCell(canvas, rect, paint, mainColors[PlayerColor.red]!.withOpacity(0.4));
-        if (row > 0 && row < 6 && col == 7) _colorTrackCell(canvas, rect, paint, mainColors[PlayerColor.green]!.withOpacity(0.4));
-        if (col > 8 && col < 14 && row == 7) _colorTrackCell(canvas, rect, paint, mainColors[PlayerColor.yellow]!.withOpacity(0.4));
-        if (row > 8 && row < 14 && col == 7) _colorTrackCell(canvas, rect, paint, mainColors[PlayerColor.blue]!.withOpacity(0.4));
+        if (col > 0 && col < 6 && row == 7) _colorTrackCell(canvas, rect, paint, mainColors[PlayerColor.red]!.withValues(alpha: 0.4));
+        if (row > 0 && row < 6 && col == 7) _colorTrackCell(canvas, rect, paint, mainColors[PlayerColor.green]!.withValues(alpha: 0.4));
+        if (col > 8 && col < 14 && row == 7) _colorTrackCell(canvas, rect, paint, mainColors[PlayerColor.yellow]!.withValues(alpha: 0.4));
+        if (row > 8 && row < 14 && col == 7) _colorTrackCell(canvas, rect, paint, mainColors[PlayerColor.blue]!.withValues(alpha: 0.4));
       }
     }
 
@@ -347,12 +345,12 @@ class LudoBoardEnginePainter extends CustomPainter {
 
   void _drawHomeBaseBlock(Canvas canvas, Offset offset, double w, double h, Color c, Paint p, Paint stroke) {
     final outerRect = Rect.fromLTWH(offset.dx, offset.dy, w, h);
-    p.color = c.withOpacity(0.15);
+    p.color = c.withValues(alpha: 0.15);
     canvas.drawRect(outerRect, p);
     canvas.drawRect(outerRect, stroke);
 
     // Draw stylized inner player container dashboard layout rings
-    p.color = c.withOpacity(0.6);
+    p.color = c.withValues(alpha: 0.6);
     final double radius = w / 5;
     canvas.drawCircle(Offset(offset.dx + w * 0.25, offset.dy + h * 0.25), radius, p);
     canvas.drawCircle(Offset(offset.dx + w * 0.75, offset.dy + h * 0.25), radius, p);
@@ -366,7 +364,7 @@ class LudoBoardEnginePainter extends CustomPainter {
   }
 
   void _drawTriangle(Canvas canvas, Offset p1, Offset p2, Offset p3, Color c, Paint p) {
-    p.color = c.withOpacity(0.8);
+    p.color = c.withValues(alpha: 0.8);
     final path = Path()..moveTo(p1.dx, p1.dy)..lineTo(p2.dx, p2.dy)..lineTo(p3.dx, p3.dy)..close();
     canvas.drawPath(path, p);
   }
